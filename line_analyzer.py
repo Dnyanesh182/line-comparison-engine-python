@@ -1,6 +1,7 @@
-# UC2 – Calculate Line Length
+# UC3 – Compare Two Lines (Equality)
 
 import math
+
 
 class Point:
     def __init__(self, x: float, y: float):
@@ -22,16 +23,24 @@ class Line:
             (self.end.y - self.start.y) ** 2
         )
 
+    def __eq__(self, other):
+        if not isinstance(other, Line):
+            return NotImplemented
+        return self.calculate_length() == other.calculate_length()
+
     def display(self):
         print(f"Line from {self.start} to {self.end}")
 
 
 # 🔹 Example Usage
 if __name__ == "__main__":
-    p1 = Point(1, 2)
-    p2 = Point(4, 6)
+    line1 = Line(Point(0, 0), Point(3, 4))   # length = 5
+    line2 = Line(Point(1, 1), Point(4, 5))   # length = 5
 
-    line = Line(p1, p2)
+    print("Line1 Length:", line1.calculate_length())
+    print("Line2 Length:", line2.calculate_length())
 
-    line.display()
-    print("Length of line:", line.calculate_length())
+    if line1 == line2:
+        print("✅ Both lines are equal")
+    else:
+        print("❌ Lines are not equal")
