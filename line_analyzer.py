@@ -1,4 +1,4 @@
-# UC5 – Use Operator Overloading
+# UC6 – Support Multiple Lines (Collection)
 
 import math
 
@@ -20,19 +20,25 @@ class Line:
             (self.end.y - self.start.y) ** 2
         )
 
-    def __eq__(self, other):
-        return self.calculate_length() == other.calculate_length()
+    def __lt__(self, other):
+        return self.calculate_length() < other.calculate_length()
 
     def __gt__(self, other):
         return self.calculate_length() > other.calculate_length()
 
-    def __lt__(self, other):
-        return self.calculate_length() < other.calculate_length()
+    def __str__(self):
+        return f"Length: {self.calculate_length()}"
 
 
 # Example Usage
-line1 = Line(Point(0, 0), Point(3, 4))   # length = 5
-line2 = Line(Point(0, 0), Point(6, 8))   # length = 10
+lines = [
+    Line(Point(0, 0), Point(3, 4)),   # 5
+    Line(Point(0, 0), Point(6, 8)),   # 10
+    Line(Point(0, 0), Point(1, 1))    # ~1.41
+]
 
-print("line1 > line2:", line1 > line2)
-print("line1 == line2:", line1 == line2)
+longest = max(lines)
+shortest = min(lines)
+
+print("Longest Line:", longest)
+print("Shortest Line:", shortest)
