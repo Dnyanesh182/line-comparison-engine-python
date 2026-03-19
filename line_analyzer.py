@@ -1,4 +1,4 @@
-# UC3 – Compare Two Lines (Equality)
+# UC4 – Compare Greater / Less
 
 import math
 
@@ -28,6 +28,16 @@ class Line:
             return NotImplemented
         return self.calculate_length() == other.calculate_length()
 
+    def __lt__(self, other):
+        if not isinstance(other, Line):
+            return NotImplemented
+        return self.calculate_length() < other.calculate_length()
+
+    def __gt__(self, other):
+        if not isinstance(other, Line):
+            return NotImplemented
+        return self.calculate_length() > other.calculate_length()
+
     def display(self):
         print(f"Line from {self.start} to {self.end}")
 
@@ -35,12 +45,10 @@ class Line:
 # 🔹 Example Usage
 if __name__ == "__main__":
     line1 = Line(Point(0, 0), Point(3, 4))   # length = 5
-    line2 = Line(Point(1, 1), Point(4, 5))   # length = 5
+    line2 = Line(Point(0, 0), Point(6, 8))   # length = 10
 
     print("Line1 Length:", line1.calculate_length())
     print("Line2 Length:", line2.calculate_length())
 
-    if line1 == line2:
-        print("✅ Both lines are equal")
-    else:
-        print("❌ Lines are not equal")
+    print("Line1 < Line2:", line1 < line2)
+    print("Line1 > Line2:", line1 > line2)
