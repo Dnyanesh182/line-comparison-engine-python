@@ -1,4 +1,6 @@
-# UC1 – Create Line Class
+# UC2 – Calculate Line Length
+
+import math
 
 class Point:
     def __init__(self, x: float, y: float):
@@ -14,14 +16,22 @@ class Line:
         self.start = start
         self.end = end
 
+    def calculate_length(self) -> float:
+        return math.sqrt(
+            (self.end.x - self.start.x) ** 2 +
+            (self.end.y - self.start.y) ** 2
+        )
+
     def display(self):
         print(f"Line from {self.start} to {self.end}")
 
 
-# Example Usage
+# 🔹 Example Usage
 if __name__ == "__main__":
     p1 = Point(1, 2)
     p2 = Point(4, 6)
 
     line = Line(p1, p2)
+
     line.display()
+    print("Length of line:", line.calculate_length())
