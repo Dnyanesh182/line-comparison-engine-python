@@ -1,7 +1,6 @@
-# UC9 – Add Persistence (File/JSON)
+# UC10 – Advanced Geometry Features
 
 import math
-import json
 
 
 class Point:
@@ -12,6 +11,8 @@ class Point:
 
 class Line:
     def __init__(self, start, end):
+        if start.x == end.x and start.y == end.y:
+            raise ValueError("Invalid Line: Start and End points cannot be same")
         self.start = start
         self.end = end
 
@@ -21,45 +22,41 @@ class Line:
             (self.end.y - self.start.y) ** 2
         )
 
-    def to_dict(self):
-        return {
-            "start": {"x": self.start.x, "y": self.start.y},
-            "end": {"x": self.end.x, "y": self.end.y}
-        }
+    def slope(self):
+        dx = self.end.x - self.start.x
+        dy = self.end.y - self.start.y
 
-    @staticmethod
-    def from_dict(data):
-        start = Point(data["start"]["x"], data["start"]["y"])
-        end = Point(data["end"]["x"], data["end"]["y"])
-        return Line(start, end)
+        if dx == 0:
+            return float('inf')  # vertical line
+        return dy / dx
+
+    def is_parallel(self, other):
+        return self.slope() == other.slope()
+
+    def is_perpendicular(self, other):
+        m1 = self.slope()
+        m2 = other.slope()
+
+        # Handle vertical & horizontal case
+        if m1 == float('inf') and m2 == 0:
+            return True
+        if m2 == float('inf') and m1 == 0:
+            return True
+
+        return m1 * m2 == -1
 
     def __str__(self):
-        return f"Length: {self.calculate_length()}"
+        return f"Line(length={self.calculate_length()}, slope={self.slope()})"
 
 
-# 🔹 Save to JSON
-def save_lines(lines, filename):
-    with open(filename, "w") as f:
-        json.dump([line.to_dict() for line in lines], f, indent=4)
+# 🔹 Example Usage
+line1 = Line(Point(0, 0), Point(4, 4))   # slope = 1
+line2 = Line(Point(1, 1), Point(5, 5))   # slope = 1 (parallel)
+line3 = Line(Point(0, 0), Point(4, -4))  # slope = -1 (perpendicular)
 
+print("Line1:", line1)
+print("Line2:", line2)
+print("Line3:", line3)
 
-# 🔹 Load from JSON
-def load_lines(filename):
-    with open(filename, "r") as f:
-        data = json.load(f)
-        return [Line.from_dict(item) for item in data]
-
-
-# Example Usage
-lines = [
-    Line(Point(0, 0), Point(3, 4)),
-    Line(Point(0, 0), Point(6, 8))
-]
-
-save_lines(lines, "lines.json")
-
-loaded_lines = load_lines("lines.json")
-
-print("Loaded Lines:")
-for line in loaded_lines:
-    print(line)
+print("Line1 parallel Line2:", line1.is_parallel(line2))
+print("Line1 perpendicular Line3:", line1.is_perpendicular(line3))
