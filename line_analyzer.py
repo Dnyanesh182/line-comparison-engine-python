@@ -1,4 +1,4 @@
-# UC7 – Add Iterator Support
+# UC8 – Add Sorting Feature
 
 import math
 
@@ -20,36 +20,23 @@ class Line:
             (self.end.y - self.start.y) ** 2
         )
 
+    def __lt__(self, other):
+        return self.calculate_length() < other.calculate_length()
+
     def __str__(self):
         return f"Length: {self.calculate_length()}"
 
 
-class LineCollection:
-    def __init__(self):
-        self.lines = []
-        self.index = 0
-
-    def add_line(self, line):
-        self.lines.append(line)
-
-    def __iter__(self):
-        self.index = 0
-        return self
-
-    def __next__(self):
-        if self.index < len(self.lines):
-            line = self.lines[self.index]
-            self.index += 1
-            return line
-        else:
-            raise StopIteration
-
-
 # Example Usage
-collection = LineCollection()
-collection.add_line(Line(Point(0, 0), Point(3, 4)))
-collection.add_line(Line(Point(0, 0), Point(6, 8)))
-collection.add_line(Line(Point(0, 0), Point(1, 1)))
+lines = [
+    Line(Point(0, 0), Point(3, 4)),   # 5
+    Line(Point(0, 0), Point(6, 8)),   # 10
+    Line(Point(0, 0), Point(1, 1))    # ~1.41
+]
 
-for line in collection:
+# Sorting lines
+sorted_lines = sorted(lines)
+
+print("Sorted Lines (Ascending):")
+for line in sorted_lines:
     print(line)
